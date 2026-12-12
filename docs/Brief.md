@@ -13,16 +13,16 @@ Setiap anggota memiliki bobot kontribusi **25%** dan hanya bertanggung jawab men
 
 | Anggota | Branch Git | File yang Dikerjakan | Fokus Modul |
 | :--- | :--- | :--- | :--- |
-| **Anggota 1** | `fitur-mll` | `src/mll.cpp` | Multi-Linked List (Armada & Kategori) |
-| **Anggota 2** | `fitur-bst` | `src/bst.cpp` | Binary Search Tree (Database Member) |
-| **Anggota 3** | `fitur-transaksi` | `src/queue.cpp`, `src/stack.cpp`, `src/transaksi.cpp` | Queue Booking, Stack Riwayat, & Orkestrasi Transaksi |
-| **Anggota 4** | `fitur-main-dummy` | `src/dummy.cpp`, `src/statistik.cpp`, `src/main.cpp` | Integrasi CLI, Dummy Data, Statistik Gabungan, & Deliverables |
+| **Nehemia Pandu Indragiri** | `fitur-mll` | `src/mll.cpp` | Multi-Linked List (Armada & Kategori) |
+| **Brilyant Keyza Hidayat** | `fitur-bst` | `src/bst.cpp` | Binary Search Tree (Database Member) |
+| **Antony Dzaka Fadhilah** | `fitur-transaksi` | `src/queue.cpp`, `src/stack.cpp`, `src/transaksi.cpp` | Queue Booking, Stack Riwayat, & Orkestrasi Transaksi |
+| **I Kadek Indra Mahottama** | `fitur-main-dummy` | `src/dummy.cpp`, `src/statistik.cpp`, `src/main.cpp` | Integrasi CLI, Dummy Data, Statistik Gabungan, & Deliverables |
 
 ---
 
 ## 2. Rincian Tugas yang HARUS Dilakukan per Anggota (DOs)
 
-### Anggota 1 — Modul MLL (`src/mll.cpp`)
+### Nehemia Pandu Indragiri — Modul MLL (`src/mll.cpp`)
 * **Branch:** `fitur-mll`
 * **Header Acuan:** `include/mll.h`
 * **Daftar Fungsi yang Wajib Diimplementasikan (20 fungsi):**
@@ -46,7 +46,7 @@ Setiap anggota memiliki bobot kontribusi **25%** dan hanya bertanggung jawab men
 
 ---
 
-### Anggota 2 — Modul BST (`src/bst.cpp`)
+### Brilyant Keyza Hidayat — Modul BST (`src/bst.cpp`)
 * **Branch:** `fitur-bst`
 * **Header Acuan:** `include/bst.h`
 * **Daftar Fungsi yang Wajib Diimplementasikan (15 fungsi):**
@@ -70,7 +70,7 @@ Setiap anggota memiliki bobot kontribusi **25%** dan hanya bertanggung jawab men
 
 ---
 
-### Anggota 3 — Modul Queue, Stack, & Transaksi (`src/queue.cpp`, `src/stack.cpp`, `src/transaksi.cpp`)
+### Antony Dzaka Fadhilah — Modul Queue, Stack, & Transaksi (`src/queue.cpp`, `src/stack.cpp`, `src/transaksi.cpp`)
 * **Branch:** `fitur-transaksi`
 * **Header Acuan:** `include/queue.h`, `include/stack.h`, `include/transaksi.h`
 * **Daftar Fungsi yang Wajib Diimplementasikan:**
@@ -98,7 +98,7 @@ Setiap anggota memiliki bobot kontribusi **25%** dan hanya bertanggung jawab men
 
 ---
 
-### Anggota 4 — Integrasi, Dummy, Statistik, & Main (`src/dummy.cpp`, `src/statistik.cpp`, `src/main.cpp`)
+### I Kadek Indra Mahottama — Integrasi, Dummy, Statistik, & Main (`src/dummy.cpp`, `src/statistik.cpp`, `src/main.cpp`)
 * **Branch:** `fitur-main-dummy`
 * **Header Acuan:** `include/dummy.h`, `include/statistik.h`, seluruh header untuk `main.cpp`
 * **Daftar Tugas yang Wajib Diimplementasikan:**
