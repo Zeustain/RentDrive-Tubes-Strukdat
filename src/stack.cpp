@@ -1,24 +1,32 @@
-#include <include/stack.h>
+#include "stack.h"
 #include <iostream>
 using namespace std;
 
 void createStackRiwayat(StackRiwayat &S)
 {
+    // I.S. Stack mungkin berisi riwayat lama.
+    // F.S. Stack diinisialisasi dalam keadaan kosong.
     S.top = -1;
 }
 
 bool isEmptyStack(StackRiwayat S)
 {
+    // I.S. Stack tersedia.
+    // F.S. Mengembalikan true jika Stack tidak memiliki elemen.
     return S.top == -1;
 }
 
 bool isFullStack(StackRiwayat S)
 {
+    // I.S. Stack tersedia.
+    // F.S. Mengembalikan true jika kapasitas maksimum Stack tercapai.
     return S.top >= MAX_STACK - 1;
 }
 
 bool pushRiwayat(StackRiwayat &S, LogTransaksi log)
 {
+    // I.S. Stack belum penuh atau mungkin penuh.
+    // F.S. Log ditambahkan pada posisi paling atas jika ada kapasitas.
     if (isFullStack(S)) {
         return false;
     }
@@ -30,6 +38,8 @@ bool pushRiwayat(StackRiwayat &S, LogTransaksi log)
 
 bool popRiwayat(StackRiwayat &S, LogTransaksi &logKeluar)
 {
+    // I.S. Stack mungkin kosong atau berisi riwayat.
+    // F.S. Log teratas dipindahkan ke logKeluar dan dihapus dari Stack.
     if (isEmptyStack(S)) {
         return false;
     }
@@ -41,6 +51,8 @@ bool popRiwayat(StackRiwayat &S, LogTransaksi &logKeluar)
 
 bool peekRiwayat(StackRiwayat S, LogTransaksi &logTeratas)
 {
+    // I.S. Stack mungkin kosong atau berisi riwayat.
+    // F.S. Log teratas disalin ke logTeratas tanpa menghapusnya.
     if (isEmptyStack(S)) {
         return false;
     }
@@ -51,6 +63,8 @@ bool peekRiwayat(StackRiwayat S, LogTransaksi &logTeratas)
 
 void viewStackRiwayat(StackRiwayat S)
 {
+    // I.S. Stack mungkin kosong atau berisi riwayat.
+    // F.S. Seluruh riwayat ditampilkan dari transaksi terbaru ke terlama.
     if (isEmptyStack(S)) {
         cout << "Riwayat transaksi kosong" << endl;
         return;
@@ -70,6 +84,8 @@ void viewStackRiwayat(StackRiwayat S)
 
 int countTotalTransaksi(StackRiwayat S)
 {
+    // I.S. Stack tersedia.
+    // F.S. Mengembalikan jumlah log transaksi dalam Stack.
     if (S.top < 0) {
         return 0;
     }
@@ -79,6 +95,8 @@ int countTotalTransaksi(StackRiwayat S)
 
 long long sumTotalPendapatan(StackRiwayat S)
 {
+    // I.S. Stack tersedia.
+    // F.S. Mengembalikan akumulasi totalBiaya seluruh transaksi.
     long long total = 0;
 
     if (S.top < 0) {
