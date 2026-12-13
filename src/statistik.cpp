@@ -1,7 +1,12 @@
 #include "statistik.h"
 #include <iomanip>
 
-void tampilkanLaporanStatistik(ListKategori L, adrMember root, QueueBooking Q, StackRiwayat S) {
+// Menampilkan rangkuman statistik dari seluruh struktur data (counting, min/max, rata-rata, total)
+// I.S. MLL, BST, Queue, dan Stack terdefinisi (bisa kosong atau berisi)
+// F.S. laporan statistik tampil di layar tanpa mengubah data
+void tampilkanLaporanStatistik(ListKategori L, adrMember root,
+                               QueueBooking Q, StackRiwayat S) {
+    // ambil data statistik armada (MLL)
     int totalUnit = countTotalUnit(L);
     int unitTersedia = countUnitByStatus(L, "Tersedia");
     int unitDisewa = countUnitByStatus(L, "Disewa");
@@ -11,11 +16,13 @@ void tampilkanLaporanStatistik(ListKategori L, adrMember root, QueueBooking Q, S
     adrUnit termahal = Nil;
     getMinMaxHargaUnit(L, termurah, termahal);
 
+    // ambil data statistik member (BST)
     int totalMember = countTotalMember(root);
     adrMember minMember = findMinIdMember(root);
     adrMember maxMember = findMaxIdMember(root);
     adrMember memberLoyal = findMemberTerloyal(root);
 
+    // ambil data antrean & transaksi (Queue & Stack)
     int jumlahAntrean = countAntrean(Q);
     int totalTransaksi = countTotalTransaksi(S);
     long long totalPendapatan = sumTotalPendapatan(S);
@@ -24,6 +31,7 @@ void tampilkanLaporanStatistik(ListKategori L, adrMember root, QueueBooking Q, S
     cout << "             LAPORAN & STATISTIK RENTAL RENTDRIVE           " << endl;
     cout << "============================================================" << endl;
 
+    // bagian armada
     cout << "\n[A] STATISTIK ARMADA KENDARAAN (MLL)" << endl;
     cout << "------------------------------------------------------------" << endl;
     cout << "Total Seluruh Unit       : " << totalUnit << " unit" << endl;
@@ -31,6 +39,7 @@ void tampilkanLaporanStatistik(ListKategori L, adrMember root, QueueBooking Q, S
     cout << "Unit Sedang Disewa       : " << unitDisewa << " unit" << endl;
     cout << "Rata-rata Harga Sewa     : Rp " << fixed << setprecision(2) << rataHarga << " / hari" << endl;
 
+    // cek Nil dulu sebelum akses pointer agar tidak crash jika data kosong
     if (termurah != Nil) {
         cout << "Unit Termurah (Min)      : " << termurah->info.merkNama
              << " (" << termurah->info.platNomor << ") - Rp "
@@ -50,6 +59,7 @@ void tampilkanLaporanStatistik(ListKategori L, adrMember root, QueueBooking Q, S
     cout << "\n--- Rincian Statistik per Kategori ---" << endl;
     viewStatistikPerKategori(L);
 
+    // bagian member
     cout << "\n[B] STATISTIK MEMBER / PELANGGAN (BST)" << endl;
     cout << "------------------------------------------------------------" << endl;
     cout << "Total Member Terdaftar   : " << totalMember << " orang" << endl;
@@ -76,6 +86,7 @@ void tampilkanLaporanStatistik(ListKategori L, adrMember root, QueueBooking Q, S
         cout << "Member Terloyal          : -" << endl;
     }
 
+    // bagian antrean dan pendapatan
     cout << "\n[C] STATISTIK ANTREAN & TRANSAKSI (QUEUE & STACK)" << endl;
     cout << "------------------------------------------------------------" << endl;
     cout << "Antrean Menunggu (Queue) : " << jumlahAntrean << " pesanan" << endl;

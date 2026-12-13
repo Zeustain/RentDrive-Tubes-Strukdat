@@ -11,11 +11,13 @@
 
 using namespace std;
 
+// Validasi input angka agar program tidak error jika user memasukkan huruf
 int bacaInt(string prompt) {
     int nilai;
     while (true) {
         cout << prompt;
         if (cin >> nilai) {
+            // bersihkan sisa enter di buffer supaya getline() berikutnya tidak terlewati
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return nilai;
         } else {
@@ -26,6 +28,7 @@ int bacaInt(string prompt) {
     }
 }
 
+// Membaca input string satu baris penuh (mendukung spasi) dan memastikan tidak kosong
 string bacaString(string prompt) {
     string teks;
     while (true) {
@@ -38,11 +41,15 @@ string bacaString(string prompt) {
     }
 }
 
+// Menjeda layar sebelum kembali ke menu
 void pauseLayar() {
     cout << "\nTekan ENTER untuk melanjutkan...";
     cin.get();
 }
 
+// Submenu 1: CRUD kategori dan unit kendaraan (MLL)
+// I.S. list armada L terdefinisi
+// F.S. data kategori/unit di L berubah sesuai menu yang dipilih
 void menuArmada(ListKategori &L) {
     int pilih;
     do {
@@ -87,7 +94,7 @@ void menuArmada(ListKategori &L) {
             unitBaru.merkNama = bacaString("Masukkan merk & nama kendaraan: ");
             unitBaru.tahun = bacaInt("Masukkan tahun produksi: ");
             unitBaru.hargaPerHari = bacaInt("Masukkan harga sewa per hari (Rp): ");
-            unitBaru.status = "Tersedia";
+            unitBaru.status = "Tersedia"; // status awal unit baru
 
             if (insertUnit(L, kategori, unitBaru)) {
                 cout << "[+] Unit '" << unitBaru.merkNama << "' (" << unitBaru.platNomor
@@ -109,6 +116,7 @@ void menuArmada(ListKategori &L) {
             pauseLayar();
         } else if (pilih == 7) {
             string plat = bacaString("Masukkan plat nomor unit: ");
+            // pakai pilihan angka agar format string status tidak typo
             cout << "Pilih status baru: [1] Tersedia  [2] Disewa" << endl;
             int opsiStatus = bacaInt("Pilihan status: ");
             string statusBaru = (opsiStatus == 1) ? "Tersedia" : (opsiStatus == 2 ? "Disewa" : "");
@@ -143,6 +151,9 @@ void menuArmada(ListKategori &L) {
     } while (pilih != 0);
 }
 
+// Submenu 2: CRUD dan traversal data member (BST)
+// I.S. root BST member terdefinisi
+// F.S. data member di BST berubah sesuai operasi yang dipilih
 void menuMember(adrMember &root) {
     int pilih;
     do {
@@ -185,7 +196,7 @@ void menuMember(adrMember &root) {
             memberBaru.idMember = bacaInt("Masukkan ID Member (angka unik): ");
             memberBaru.nama = bacaString("Masukkan nama lengkap: ");
             memberBaru.noTelp = bacaString("Masukkan nomor telepon: ");
-            memberBaru.jumlahSewa = 0;
+            memberBaru.jumlahSewa = 0; // member baru mulai dari 0 kali sewa
 
             if (insertMember(root, memberBaru)) {
                 cout << "[+] Member '" << memberBaru.nama << "' (ID: "
@@ -219,7 +230,11 @@ void menuMember(adrMember &root) {
     } while (pilih != 0);
 }
 
-void menuAntreanSewa(ListKategori &L, adrMember root, QueueBooking &Q, StackRiwayat &S) {
+// Submenu 3: antrean booking (Queue), proses penyewaan, dan pengembalian unit
+// I.S. keempat struktur data terdefinisi
+// F.S. antrean, status unit, jumlah sewa, dan riwayat diperbarui sesuai transaksi
+void menuAntreanSewa(ListKategori &L, adrMember root,
+                     QueueBooking &Q, StackRiwayat &S) {
     int pilih;
     do {
         cout << "\n=============================================" << endl;
@@ -269,6 +284,9 @@ void menuAntreanSewa(ListKategori &L, adrMember root, QueueBooking &Q, StackRiwa
     } while (pilih != 0);
 }
 
+// Submenu 4: lihat riwayat transaksi, peek, dan undo transaksi terakhir (Stack)
+// I.S. list armada, BST member, dan stack riwayat terdefinisi
+// F.S. jika undo dijalankan, transaksi teratas dihapus serta status unit & jumlah sewa dipulihkan
 void menuRiwayatUndo(ListKategori &L, adrMember root, StackRiwayat &S) {
     int pilih;
     do {
@@ -312,6 +330,9 @@ void menuRiwayatUndo(ListKategori &L, adrMember root, StackRiwayat &S) {
     } while (pilih != 0);
 }
 
+// Submenu 5: pencarian kendaraan (MLL) dan member (BST)
+// I.S. list armada dan BST member terdefinisi
+// F.S. menampilkan hasil pencarian ke layar
 void menuPencarian(ListKategori L, adrMember root) {
     int pilih;
     do {
@@ -372,17 +393,20 @@ void menuPencarian(ListKategori L, adrMember root) {
     } while (pilih != 0);
 }
 
+// Program utama RentDrive
 int main() {
     ListKategori listArmada;
     adrMember rootMember;
     QueueBooking antreanBooking;
     StackRiwayat riwayatTransaksi;
 
+    // inisialisasi semua struktur data
     createListKategori(listArmada);
     createTreeMember(rootMember);
     createQueueBooking(antreanBooking);
     createStackRiwayat(riwayatTransaksi);
 
+    // isi data dummy awal untuk mempermudah pengujian
     initDummyData(listArmada, rootMember, antreanBooking, riwayatTransaksi);
 
     int pilihanUtama;
