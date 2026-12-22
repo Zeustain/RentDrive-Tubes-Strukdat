@@ -2,7 +2,6 @@
 #define QUEUE_H
 
 #include <iostream>
-#include <string>
 
 #ifndef Nil
 #define Nil NULL
