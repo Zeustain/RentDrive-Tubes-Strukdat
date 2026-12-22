@@ -1,12 +1,16 @@
 #include "mll.h"
 #include <iomanip>
 
-// Membuat list kategori kosong
+// Menginisialisasi list kategori dalam kondisi kosong
+// I.S. sembarang
+// F.S. L terbentuk sebagai list kategori kosong dengan L.first bernilai Nil
 void createListKategori(ListKategori &L) {
     L.first = Nil;
 }
 
-// Membuat node kategori baru di memori dan mengembalikan alamatnya
+// Membuat node kategori baru (parent) di memori
+// I.S. namaKategori terdefinisi
+// F.S. mengembalikan alamat node ElmKategori baru dengan nextKategori dan firstUnit bernilai Nil
 adrKategori alokasiKategori(string namaKategori) {
     adrKategori P = new ElmKategori;
     P->namaKategori = namaKategori;
@@ -15,7 +19,9 @@ adrKategori alokasiKategori(string namaKategori) {
     return P;
 }
 
-// Membuat node unit kendaraan baru di memori dan mengembalikan alamatnya
+// Membuat node unit kendaraan baru (child) di memori
+// I.S. data unit kendaraan terdefinisi
+// F.S. mengembalikan alamat node ElmUnit baru dengan info berisi data dan nextUnit bernilai Nil
 adrUnit alokasiUnit(DataUnit data) {
     adrUnit P = new ElmUnit;
     P->info = data;
@@ -23,7 +29,9 @@ adrUnit alokasiUnit(DataUnit data) {
     return P;
 }
 
-// Mencari kategori berdasarkan nama dan mengembalikan alamat nodenya (Nil jika tidak ketemu)
+// Mencari node kategori berdasarkan nama kategori
+// I.S. list L dan namaKategori terdefinisi (bisa kosong atau berisi)
+// F.S. mengembalikan alamat node kategori jika ditemukan, atau Nil jika tidak ditemukan tanpa mengubah L
 adrKategori findKategori(ListKategori L, string namaKategori) {
     adrKategori P = L.first;
     while (P != Nil) {
@@ -35,7 +43,9 @@ adrKategori findKategori(ListKategori L, string namaKategori) {
     return Nil;
 }
 
-// Mencari unit berdasarkan plat nomor di seluruh kategori dan mengembalikan alamat nodenya (Nil jika tidak ketemu)
+// Mencari node unit kendaraan berdasarkan plat nomor di seluruh kategori
+// I.S. list L dan platNomor terdefinisi (bisa kosong atau berisi)
+// F.S. mengembalikan alamat node unit jika ditemukan, atau Nil jika tidak ditemukan tanpa mengubah L
 adrUnit findUnitByPlat(ListKategori L, string platNomor) {
     adrKategori K = L.first;
     while (K != Nil) {
@@ -51,10 +61,13 @@ adrUnit findUnitByPlat(ListKategori L, string platNomor) {
     return Nil;
 }
 
-// Menambahkan kategori baru di akhir list, gagal jika nama kategori sudah ada
+// Menambahkan kategori baru di akhir list kategori dengan validasi keunikan nama
+// I.S. list L dan namaKategori terdefinisi
+// F.S. kategori baru ditambahkan di akhir L dan mengembalikan true; jika sudah ada, L tidak berubah dan mengembalikan false
 bool insertKategori(ListKategori &L, string namaKategori) {
+    // cek duplikasi nama kategori sebelum alokasi node baru
     if (findKategori(L, namaKategori) != Nil) {
-        return false; // Kategori sudah ada
+        return false;
     }
 
     adrKategori P = alokasiKategori(namaKategori);
@@ -70,15 +83,18 @@ bool insertKategori(ListKategori &L, string namaKategori) {
     return true;
 }
 
-// Menambahkan unit kendaraan baru ke kategori tujuan, gagal jika kategori tidak ada atau plat nomor duplikat
+// Menambahkan unit kendaraan baru ke akhir daftar unit pada kategori tujuan
+// I.S. list L, namaKategori, dan data unit terdefinisi (status kosong akan diisi "Tersedia")
+// F.S. unit baru ditambahkan dan mengembalikan true; jika kategori tidak ada atau plat duplikat, L tidak berubah dan mengembalikan false
 bool insertUnit(ListKategori &L, string namaKategori, DataUnit data) {
+    // validasi keberadaan kategori dan keunikan plat nomor di seluruh armada
     adrKategori K = findKategori(L, namaKategori);
     if (K == Nil) {
-        return false; // Kategori tidak ditemukan
+        return false;
     }
 
     if (findUnitByPlat(L, data.platNomor) != Nil) {
-        return false; // Plat nomor sudah terdaftar
+        return false;
     }
 
     if (data.status.empty()) {
@@ -99,6 +115,8 @@ bool insertUnit(ListKategori &L, string namaKategori, DataUnit data) {
 }
 
 // Menampilkan seluruh kategori beserta daftar unit kendaraan di dalamnya
+// I.S. list L terdefinisi (bisa kosong atau berisi)
+// F.S. seluruh data kategori dan unit kendaraan tampil di layar tanpa mengubah L
 void viewAllArmada(ListKategori L) {
     if (L.first == Nil) {
         cout << "Belum ada data kategori maupun armada kendaraan.\n";
@@ -141,6 +159,8 @@ void viewAllArmada(ListKategori L) {
 }
 
 // Menampilkan daftar seluruh unit kendaraan pada kategori tertentu
+// I.S. list L dan namaKategori terdefinisi
+// F.S. daftar unit pada kategori tersebut tampil di layar (atau pesan jika tidak ditemukan/kosong) tanpa mengubah L
 void viewUnitByKategori(ListKategori L, string namaKategori) {
     adrKategori K = findKategori(L, namaKategori);
     if (K == Nil) {
@@ -180,6 +200,8 @@ void viewUnitByKategori(ListKategori L, string namaKategori) {
 }
 
 // Menampilkan seluruh unit kendaraan yang berstatus "Tersedia" dari semua kategori
+// I.S. list L terdefinisi (bisa kosong atau berisi)
+// F.S. seluruh unit berstatus "Tersedia" tampil di layar (atau pesan jika tidak ada) tanpa mengubah L
 void viewUnitTersedia(ListKategori L) {
     cout << "\nDaftar Unit Kendaraan Tersedia:\n";
     cout << string(86, '-') << "\n";
@@ -220,6 +242,8 @@ void viewUnitTersedia(ListKategori L) {
 }
 
 // Memperbarui harga sewa per hari suatu unit berdasarkan plat nomor
+// I.S. list L, platNomor, dan hargaBaru terdefinisi
+// F.S. hargaPerHari unit diperbarui dan mengembalikan true; jika hargaBaru <= 0 atau unit tidak ada, L tidak berubah dan mengembalikan false
 bool updateHargaUnit(ListKategori &L, string platNomor, int hargaBaru) {
     if (hargaBaru <= 0) {
         return false;
@@ -234,7 +258,9 @@ bool updateHargaUnit(ListKategori &L, string platNomor, int hargaBaru) {
     return true;
 }
 
-// Memperbarui status unit ("Tersedia" atau "Disewa") berdasarkan plat nomor
+// Memperbarui status ketersediaan unit kendaraan berdasarkan plat nomor
+// I.S. list L, platNomor, dan statusBaru terdefinisi
+// F.S. status unit diperbarui dan mengembalikan true; jika statusBaru bukan "Tersedia"/"Disewa" atau unit tidak ada, L tidak berubah dan mengembalikan false
 bool updateStatusUnit(ListKategori &L, string platNomor, string statusBaru) {
     if (statusBaru != "Tersedia" && statusBaru != "Disewa") {
         return false;
@@ -249,7 +275,9 @@ bool updateStatusUnit(ListKategori &L, string platNomor, string statusBaru) {
     return true;
 }
 
-// Menghapus unit berdasarkan plat nomor (awal, tengah, atau akhir) dan mendealokasi memorinya
+// Menghapus node unit berdasarkan plat nomor (awal, tengah, atau akhir) dan mendealokasi memorinya
+// I.S. list L dan platNomor terdefinisi
+// F.S. node unit dilepas lalu di-delete dan mengembalikan true; jika unit tidak ditemukan, L tidak berubah dan mengembalikan false
 bool deleteUnit(ListKategori &L, string platNomor) {
     adrKategori K = L.first;
     while (K != Nil) {
@@ -258,11 +286,11 @@ bool deleteUnit(ListKategori &L, string platNomor) {
 
         while (curr != Nil) {
             if (curr->info.platNomor == platNomor) {
-                // Kasus 1: Unit berada di awal list
+                // kasus 1: unit berada di awal list (firstUnit)
                 if (prev == Nil) {
                     K->firstUnit = curr->nextUnit;
                 }
-                // Kasus 2: Unit berada di tengah atau akhir list
+                // kasus 2: unit berada di tengah atau akhir list
                 else {
                     prev->nextUnit = curr->nextUnit;
                 }
@@ -278,14 +306,16 @@ bool deleteUnit(ListKategori &L, string platNomor) {
     return false;
 }
 
-// Menghapus kategori beserta seluruh unit di dalamnya agar tidak terjadi memory leak
+// Menghapus kategori beserta seluruh unit di dalamnya untuk mencegah memory leak
+// I.S. list L dan namaKategori terdefinisi
+// F.S. seluruh node unit (child) dan node kategori (parent) dilepas lalu di-delete dan mengembalikan true; jika tidak ditemukan, L tidak berubah dan mengembalikan false
 bool deleteKategori(ListKategori &L, string namaKategori) {
     adrKategori prevK = Nil;
     adrKategori currK = L.first;
 
     while (currK != Nil) {
         if (currK->namaKategori == namaKategori) {
-            // 1. Dealokasi seluruh child unit di dalam kategori terlebih dahulu
+            // dealokasi seluruh node child unit terlebih dahulu agar tidak terjadi memory leak
             adrUnit currU = currK->firstUnit;
             while (currU != Nil) {
                 adrUnit hapusU = currU;
@@ -295,7 +325,7 @@ bool deleteKategori(ListKategori &L, string namaKategori) {
             }
             currK->firstUnit = Nil;
 
-            // 2. Lepas dan dealokasi node parent kategori
+            // lepas dan dealokasi node parent kategori
             if (prevK == Nil) {
                 L.first = currK->nextKategori;
             } else {
@@ -311,7 +341,9 @@ bool deleteKategori(ListKategori &L, string namaKategori) {
     return false;
 }
 
-// Mencari dan menampilkan unit kendaraan dalam rentang harga tertentu (hargaMin - hargaMax)
+// Mencari dan menampilkan unit kendaraan dalam rentang harga inklusif [hargaMin, hargaMax]
+// I.S. list L, hargaMin, dan hargaMax terdefinisi
+// F.S. daftar unit yang sesuai rentang harga tampil di layar (atau pesan jika rentang tidak valid/kosong) tanpa mengubah L
 void searchUnitByRentangHarga(ListKategori L, int hargaMin, int hargaMax) {
     if (hargaMin > hargaMax) {
         cout << "Rentang harga tidak valid (harga minimum lebih besar dari maksimum).\n";
@@ -358,7 +390,9 @@ void searchUnitByRentangHarga(ListKategori L, int hargaMin, int hargaMax) {
     }
 }
 
-// Menghitung dan mengembalikan total seluruh unit kendaraan di semua kategori
+// Menghitung total seluruh unit kendaraan di semua kategori
+// I.S. list L terdefinisi (bisa kosong atau berisi)
+// F.S. mengembalikan jumlah seluruh unit kendaraan (0 jika kosong) tanpa mengubah L
 int countTotalUnit(ListKategori L) {
     int total = 0;
     adrKategori K = L.first;
@@ -373,7 +407,9 @@ int countTotalUnit(ListKategori L) {
     return total;
 }
 
-// Menghitung dan mengembalikan jumlah unit kendaraan berdasarkan status tertentu
+// Menghitung jumlah unit kendaraan berdasarkan status tertentu
+// I.S. list L dan string status terdefinisi
+// F.S. mengembalikan jumlah unit dengan status yang sesuai tanpa mengubah L
 int countUnitByStatus(ListKategori L, string status) {
     int total = 0;
     adrKategori K = L.first;
@@ -390,7 +426,9 @@ int countUnitByStatus(ListKategori L, string status) {
     return total;
 }
 
-// Mencari alamat node unit dengan harga termurah dan termahal (Nil jika armada kosong)
+// Mencari alamat node unit dengan harga sewa termurah dan termahal
+// I.S. list L terdefinisi; unitTermurah dan unitTermahal sembarang
+// F.S. unitTermurah dan unitTermahal menunjuk ke node harga min/max (Nil jika tidak ada unit) tanpa mengubah L
 void getMinMaxHargaUnit(ListKategori L, adrUnit &unitTermurah, adrUnit &unitTermahal) {
     unitTermurah = Nil;
     unitTermahal = Nil;
@@ -399,6 +437,7 @@ void getMinMaxHargaUnit(ListKategori L, adrUnit &unitTermurah, adrUnit &unitTerm
     while (K != Nil) {
         adrUnit U = K->firstUnit;
         while (U != Nil) {
+            // inisialisasi dari unit pertama yang ditemukan agar aman jika kategori awal kosong
             if (unitTermurah == Nil || U->info.hargaPerHari < unitTermurah->info.hargaPerHari) {
                 unitTermurah = U;
             }
@@ -411,7 +450,9 @@ void getMinMaxHargaUnit(ListKategori L, adrUnit &unitTermurah, adrUnit &unitTerm
     }
 }
 
-// Menghitung dan mengembalikan rata-rata harga sewa seluruh unit (0.0 jika unit kosong)
+// Menghitung rata-rata harga sewa per hari dari seluruh unit kendaraan
+// I.S. list L terdefinisi (bisa kosong atau berisi)
+// F.S. mengembalikan rata-rata harga sewa seluruh unit (0.0 jika unit kosong) tanpa mengubah L
 double getRataRataHargaSemua(ListKategori L) {
     long long totalHarga = 0;
     int totalUnit = 0;
@@ -427,6 +468,7 @@ double getRataRataHargaSemua(ListKategori L) {
         K = K->nextKategori;
     }
 
+    // hindari pembagian dengan nol saat armada kosong
     if (totalUnit == 0) {
         return 0.0;
     }
@@ -434,6 +476,8 @@ double getRataRataHargaSemua(ListKategori L) {
 }
 
 // Menampilkan ringkasan jumlah total unit, tersedia, dan disewa untuk setiap kategori
+// I.S. list L terdefinisi (bisa kosong atau berisi)
+// F.S. tabel statistik per kategori tampil di layar (atau pesan jika belum ada kategori) tanpa mengubah L
 void viewStatistikPerKategori(ListKategori L) {
     if (L.first == Nil) {
         cout << "Belum ada kategori yang terdaftar.\n";
